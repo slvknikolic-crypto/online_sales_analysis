@@ -17,3 +17,11 @@ class ProductManager:
 
     def total_inventory_value(self) -> float:
         return sum(p.price * p.quantity for p in self.products)
+
+    def remove_product_by_name(self, name: str) -> bool:
+        name = name.strip().lower()
+        for i, p in enumerate(self.products):
+            if p.name.strip().lower() == name:
+                self.products.pop(i)
+                return True
+        return False
